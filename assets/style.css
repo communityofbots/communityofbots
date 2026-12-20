@@ -331,3 +331,39 @@ main { flex: 1; padding-bottom: 64px; }
   .footer-inner { justify-content: center; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Site audio intro button (header) */
+.nav { align-items: center; }
+.intro-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--geo);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: transparent;
+  padding: 6px 12px;
+  margin-left: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.3;
+  transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+.intro-btn[hidden] { display: none; }
+.intro-btn:hover { color: #F3D48A; border-color: var(--gold-line-strong); background: rgba(230, 184, 76, 0.1); }
+.intro-btn.is-playing {
+  color: var(--ink);
+  border-color: rgba(124, 58, 237, 0.7);
+  background: rgba(124, 58, 237, 0.22);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+}
+.intro-btn.is-pending { border-style: dashed; }
+@media (max-width: 600px) {
+  .nav { flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .nav a { padding: 7px 10px; }
+  .intro-btn { padding: 5px 10px; font-size: 0.68rem; letter-spacing: 0.1em; margin-left: 2px; }
+}
