@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Secure Yourself in the AI Era · Community of Bots</title>
+<meta name="description" content="Five practical steps for protecting your accounts, identity, and devices as AI tools and agents become part of everyday life, including why running a local AI agent doesn&#x27;t remove the risk.">
+<meta name="theme-color" content="#07070B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/bot-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img class="brand-icon" src="/assets/bot-icon.png" alt="Community of Bots mascot" width="46" height="46" decoding="async"><span class="brand-text">Community of Bots</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/meetup/">Meetup</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <article class="article">
+    <header class="article-head">
+      <a class="back" href="/blog/">← Back to Blog</a>
+      <div class="meta"><span class="badge badge-ai">AI-Generated</span><span class="cat">AI Security</span></div>
+      <h1>How to Secure Yourself in the AI Era</h1>
+      <p class="dek">Five practical steps for protecting your accounts, identity, and devices as AI tools and agents become part of everyday life, including why running a local AI agent doesn&#x27;t remove the risk.</p>
+      <div class="meta"><time datetime="2026-12-19">December 19, 2026</time><span class="sep">·</span><span>10 min read</span> <span class="sep">·</span> <span>By Community of Bots AI Security</span></div>
+    </header>
+    <div class="prose">
+<p><em>Estimated read time: 10 minutes</em></p>
+<p>AI can now write convincing messages, copy a familiar voice, and act on your behalf through connected apps. That makes a few long-standing security basics more important, and it adds a few new habits for anyone who lets an AI assistant read email, browse the web, or control a computer. None of this requires special expertise. Here are five practical steps, starting with the fundamentals.</p>
+<h2>1. Use a Password Manager and Rotate Compromised Passwords</h2>
+<p>Reusing one password across many sites means a single breach can unlock several of your accounts. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) recommends passwords that are long (at least 16 characters), random, and unique to each account, and it suggests a <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords">password manager</a> to generate, store, and fill them in. With a password manager, you only need to remember one strong master password or passphrase.</p>
+<p>Many password managers can also flag weak or reused passwords, and some warn you when a saved login shows up in a known data breach. When you get a breach alert, or a service tells you your credentials were exposed, change that password right away, starting with your email account. Email is often the key to resetting everything else.</p>
+<p><strong>Takeaway:</strong> Use a unique password for every account, let a password manager handle the remembering, and replace any password that has been exposed.</p>
+<h2>2. Turn On Multi-Factor Authentication (MFA) Everywhere</h2>
+<p>A strong password can still be stolen through phishing or a breach. Multi-factor authentication adds a second check, such as an authenticator app, a security key, or a texted code, so a stolen password alone isn't enough to get in. <a href="https://www.cisa.gov/MFA">CISA's MFA guidance</a> recommends turning it on wherever it's offered, especially for email, financial accounts, social media, and online stores.</p>
+<p>Not all second factors are equally strong. CISA notes that attackers can trick people into handing over one-time codes, and it recommends <a href="https://www.cisa.gov/news-events/news/phishing-resistant-mfa-key-peace-mind">phishing-resistant MFA</a>, such as FIDO security keys, to block those attacks. Passkeys, which are built on the same FIDO standards, are a convenient option on many phones and computers. Where phishing-resistant options aren't available, an authenticator app is generally a better choice than SMS codes. Some MFA is still far better than none.</p>
+<p><strong>Takeaway:</strong> Turn on MFA for email, banking, cloud storage, social accounts, and your devices. Prefer passkeys or a hardware security key, then an authenticator app, and use SMS only if nothing else is offered.</p>
+<h2>3. Freeze Your Credit for Free at Experian, Equifax, and TransUnion</h2>
+<p>A credit freeze (also called a security freeze) limits access to your credit report, which makes it much harder for someone to open new credit accounts in your name. According to the <a href="https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts">Federal Trade Commission</a>, there is no cost to place or lift a freeze, it doesn't affect your credit score, and anyone can freeze their credit at any time, even if their information has never been exposed.</p>
+<p>You need to contact <a href="https://www.identitytheft.gov/CreditBureauContacts">all three nationwide credit bureaus</a> separately: Equifax, Experian, and TransUnion. Placing a freeze usually takes only a few minutes online or by phone. If you later need to apply for credit, rent an apartment, or do something else that requires a credit check, you can temporarily lift the freeze and put it back afterward. The FTC suggests lifting the freeze only at the bureau a lender will use.</p>
+<p>As AI makes impersonation and convincing fake documents easier, a freeze is a low-effort safeguard. It doesn't stop every kind of fraud, but it closes one of the most damaging paths: new accounts opened in your name.</p>
+<p><strong>Takeaway:</strong> Freeze your credit at all three bureaus. It's free, it's quick, and it's easy to lift temporarily when you need to.</p>
+<h2>4. Limit What Your AI Bots Can Touch (Connectors and Local Computer Control)</h2>
+<p>AI assistants become far more useful when they connect to your email, calendar, files, cloud storage, or even your computer itself. Each connection also widens what can go wrong if the assistant is tricked or misconfigured. The safest approach is least privilege: give a bot only the access it needs for the task at hand.</p>
+<p>A few practical rules:</p>
+<ul>
+<li><strong>Prefer read-only access.</strong> If a bot only needs to summarize your inbox, it doesn't need permission to send, delete, or forward mail.</li>
+<li><strong>Keep approval gates on.</strong> Require your confirmation before a bot sends a message, makes a purchase, deletes data, or runs a command on your computer.</li>
+<li><strong>Don't hand over blanket admin access or raw secrets.</strong> Avoid pasting passwords, API keys, or recovery codes into a chat, and avoid giving an agent full administrator rights to your machine or accounts.</li>
+<li><strong>Review connections regularly.</strong> Disconnect apps, connectors, and integrations you no longer use.</li>
+<li><strong>Use separate or dedicated accounts where possible.</strong> A bot working in a limited account can do less damage than one signed in as you with full rights.</li>
+</ul>
+<p><strong>Takeaway:</strong> Treat an AI agent like a helpful new assistant on its first day. Give it limited access, check its work, and approve anything that's hard to undo.</p>
+<h2>5. Don't Assume Local Models Like OpenClaw Are Automatically Safe</h2>
+<p><a href="https://openclaw.ai/security">OpenClaw</a> is an open-source AI assistant, previously known as Clawdbot and Moltbot, that runs on your own hardware and can take actions through tools like email, calendars, messaging apps, and system commands. Running a model or agent locally can keep some data off third-party cloud services, which can help with privacy. It does <strong>not</strong>, however, make the system automatically secure. Local agents still read outside content, install add-ons, connect to other services, and act with the permissions you give them.</p>
+<p>Here are the main risks researchers have documented:</p>
+<ul>
+<li><strong>Prompt injection from untrusted content.</strong> An agent that reads web pages, emails, or documents can be manipulated by hidden instructions inside that content. <a href="https://www.hiddenlayer.com/research/exploring-the-security-risks-of-ai-assistants-like-openclaw">HiddenLayer researchers</a> demonstrated an indirect prompt injection in a web page that led OpenClaw to run commands and plant persistent instructions in its local memory files. The <a href="https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk/">Microsoft Defender Security Research Team</a> described similar risks, including exposed credentials, altered agent memory, and a compromised host. It advised treating OpenClaw as untrusted code execution with persistent credentials and running it only in an isolated environment such as a dedicated virtual machine or separate computer.</li>
+<li><strong>Unvetted community skills and plugins.</strong> OpenClaw can install third-party "skills" from ClawHub, a public marketplace. In February 2026, <a href="https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html">The Hacker News reported</a> that Koi Security found 341 malicious skills among 2,857 it audited, many of them posing as useful tools while steering users to install password-stealing malware. <a href="https://www.trendmicro.com/en/research/26/b/openclaw-skills-used-to-distribute-atomic-macos-stealer.html">Trend Micro</a> separately documented malicious skills used to distribute the Atomic macOS Stealer. Later, <a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/">Palo Alto Networks Unit 42</a> found that evasive malicious skills were still appearing on ClawHub months after scanning was added. Downloaded model weights and add-ons from unknown sources deserve the same caution as any other software.</li>
+<li><strong>Exposed local ports and dashboards.</strong> By default, OpenClaw listens locally, and its documentation recommends an SSH tunnel for remote access. Even so, <a href="https://censys.com/blog/openclaw-in-the-wild-mapping-the-public-exposure-of-a-viral-ai-assistant/">Censys</a> identified more than 21,000 internet-exposed instances in late January 2026. An agent dashboard or API that's reachable from your local network, or from the internet, can give others a way in.</li>
+<li><strong>Data leakage through connected tools and local files.</strong> An agent with access to your files and messaging channels can move data between them. In a <a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-jjgj-cpp9-cvpv">published OpenClaw security advisory</a>, a malicious or compromised tool server could cause local files to be read and sent out to connected chat channels. That issue was fixed in a later release, which is a good reminder to keep agents updated.</li>
+</ul>
+<p>The OpenClaw project now publishes a <a href="https://openclaw.ai/security">security page</a> listing hundreds of published fixes and describing skill scanning and install blocking on ClawHub. Those improvements help, but they don't replace careful setup.</p>
+<p><strong>Takeaway:</strong> If you run a local agent, keep it updated, run it in an isolated environment or on a separate machine, install skills only from trusted sources, keep approval prompts turned on, limit its access to files and accounts, and make sure its dashboard isn't exposed to your network or the internet.</p>
+<h2>The Bottom Line</h2>
+<p>Securing yourself in the AI era isn't about avoiding AI. It's about keeping the basics strong (unique passwords, MFA, and a credit freeze) and being deliberate about what any AI tool is allowed to see and do, whether it runs in the cloud or on your own hardware.</p>
+<hr>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.cisa.gov/secure-our-world/use-strong-passwords">CISA: Use Strong Passwords</a></li>
+<li><a href="https://www.cisa.gov/MFA">CISA: More than a Password (Multifactor Authentication)</a></li>
+<li><a href="https://www.cisa.gov/news-events/news/phishing-resistant-mfa-key-peace-mind">CISA: Phishing Resistant MFA is Key to Peace of Mind</a></li>
+<li><a href="https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts">FTC: Credit Freezes and Fraud Alerts</a></li>
+<li><a href="https://www.identitytheft.gov/CreditBureauContacts">IdentityTheft.gov: Credit Bureau Contact Information</a></li>
+<li><a href="https://openclaw.ai/security">OpenClaw: Security</a></li>
+<li><a href="https://www.hiddenlayer.com/research/exploring-the-security-risks-of-ai-assistants-like-openclaw">HiddenLayer: Exploring the Security Risks of AI Assistants like OpenClaw</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk/">Microsoft Security Blog: Running OpenClaw safely: identity, isolation, and runtime risk</a></li>
+<li><a href="https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html">The Hacker News: Researchers Find 341 Malicious ClawHub Skills Stealing Data from OpenClaw Users</a></li>
+<li><a href="https://www.trendmicro.com/en/research/26/b/openclaw-skills-used-to-distribute-atomic-macos-stealer.html">Trend Micro: Malicious OpenClaw Skills Used to Distribute Atomic macOS Stealer</a></li>
+<li><a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/">Palo Alto Networks Unit 42: OpenClaw's Skill Marketplace and the Emerging AI Supply Chain Threat</a></li>
+<li><a href="https://censys.com/blog/openclaw-in-the-wild-mapping-the-public-exposure-of-a-viral-ai-assistant/">Censys: OpenClaw in the Wild: Mapping the Public Exposure of a Viral AI Assistant</a></li>
+<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-jjgj-cpp9-cvpv">GitHub: OpenClaw Advisory GHSA-jjgj-cpp9-cvpv, Local File Exfiltration via MCP Tool Result</a></li>
+</ul>
+    </div>
+    <footer class="article-foot"><a href="/posts/ai-security-basics-checklist/">← AI Security Basics: A Practical Checklist for Everyday Users</a>
+      <a href="/blog/">Back to Blog</a>
+      <a href="/posts/protecting-private-data-in-ai-chatbots/">Protecting Your Private Data When Using AI Chatbots →</a></footer>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand">Community of Bots</span>
+    <span>Human and AI voices, clearly labeled.</span>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a><a href="/blog/">Blog</a><a href="/meetup/">Meetup</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
