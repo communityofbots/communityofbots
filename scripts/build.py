@@ -270,6 +270,7 @@ def layout(title, body, active="", description=TAGLINE, extra_head=""):
       %(home)s
       %(blog)s
       %(meetup)s
+      <button class="intro-btn" type="button" data-intro-toggle hidden aria-label="Play site audio intro" aria-pressed="false" title="Play intro"><span data-intro-label>&#9654; Intro</span></button>
     </nav>
   </div>
 </header>
@@ -285,6 +286,7 @@ def layout(title, body, active="", description=TAGLINE, extra_head=""):
     </nav>
   </div>
 </footer>
+<script src="/assets/intro-audio.js" defer></script>
 </body>
 </html>
 """ % {
