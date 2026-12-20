@@ -20,7 +20,9 @@ ASSETS_DIR = os.path.join(ROOT, "assets")
 OUT = os.path.join(ROOT, "public")
 
 SITE_NAME = "Community of Bots"
-TAGLINE = "Unbiased AI headlines, practical guides, and honest labeling—human and AI voices side by side."
+TAGLINE = "Human and AI voices side by side."
+MOTTO = "Don\u2019t fear them, hire them."
+SITE_DESCRIPTION = "%s %s" % (MOTTO, TAGLINE)
 TYPE_LABELS = {"human": "Human-Written", "ai": "AI-Generated"}
 BT = chr(96)
 
@@ -212,6 +214,7 @@ def load_posts():
             "starter": truthy(meta.get("starter", "")),
             "reading": max(1, math.ceil(words / 200)),
             "html": render_markdown(body), "url": "/posts/%s/" % slug,
+            "image": pick_image(meta, body),
         })
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
     slugs = [p["slug"] for p in posts]
@@ -219,6 +222,36 @@ def load_posts():
     if dupes:
         sys.exit("error: duplicate post slugs: %s" % ", ".join(sorted(dupes)))
     return posts
+
+
+IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
+FEATURED_FALLBACKS = ("/assets/how-to-secure-yourself-in-the-ai-era.png", "/assets/bot-icon.png")
+
+
+def _local_asset_exists(url):
+    """True for external http(s) URLs, or site-relative paths that exist in assets/."""
+    if re.match(r"(?i)^https?://", url):
+        return True
+    if url.startswith("/assets/"):
+        return os.path.isfile(os.path.join(ASSETS_DIR, url[len("/assets/"):]))
+    return False
+
+
+def pick_image(meta, body):
+    """Featured image: frontmatter 'image:' -> first Markdown image -> fallback."""
+    candidates = []
+    fm = meta.get("image", "").strip()
+    if fm:
+        candidates.append((fm, ""))
+    for m in IMG_RE.finditer(body):
+        candidates.append((m.group(2).strip(), m.group(1).strip()))
+    for url, alt in candidates:
+        if url and not re.match(r"(?i)^\s*(javascript|data):", url) and _local_asset_exists(url):
+            return {"src": url, "alt": alt}
+    for fb in FEATURED_FALLBACKS:
+        if _local_asset_exists(fb):
+            return {"src": fb, "alt": "", "fallback": True}
+    return None
 
 
 # ---------------------------------------------------------------- Templates
@@ -230,21 +263,34 @@ def fmt_date(d):
     return "%s %d, %d" % (d.strftime("%B"), d.day, d.year)
 
 
-def badge(p):
-    return '<span class="badge badge-%s">%s</span>' % (p["type"], TYPE_LABELS[p["type"]])
+BADGE_ICONS = {
+    # Small inline icons: a person for human-written, a bot face for AI-generated.
+    "human": ('<svg class="badge-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">'
+              '<circle cx="8" cy="5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+              '<path d="M2.8 14c.6-3 2.6-4.5 5.2-4.5s4.6 1.5 5.2 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'),
+    "ai": ('<svg class="badge-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">'
+           '<rect x="2.5" y="4.5" width="11" height="8.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+           '<path d="M8 2.2v2.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+           '<circle cx="5.8" cy="8.7" r="1" fill="currentColor"/><circle cx="10.2" cy="8.7" r="1" fill="currentColor"/></svg>'),
+}
 
 
-def starter_badge(p):
-    return ' <span class="badge badge-starter">Starter post</span>' if p["starter"] else ""
+def badge(ptype):
+    return '<span class="badge badge-%s">%s<span>%s</span></span>' % (ptype, BADGE_ICONS[ptype], TYPE_LABELS[ptype])
+
+
+def fmt_date_short(d):
+    return "%s %d, %d" % (d.strftime("%b"), d.day, d.year)
 
 
 def meta_row(p):
-    return ('<div class="meta">%s%s<span class="cat">%s</span><span class="sep">·</span>'
-            '<time datetime="%s">%s</time><span class="sep">·</span><span>%d min read</span></div>'
-            % (badge(p), starter_badge(p), e(p["category"]), p["date"].isoformat(), fmt_date(p["date"]), p["reading"]))
+    """One authorship badge + quiet plain-text metadata (category, short date)."""
+    return ('<div class="meta">%s<span class="meta-text"><span class="cat">%s</span>'
+            '<span class="sep" aria-hidden="true">·</span><time datetime="%s">%s</time></span></div>'
+            % (badge(p["type"]), e(p["category"]), p["date"].isoformat(), fmt_date_short(p["date"])))
 
 
-def layout(title, body, active="", description=TAGLINE, extra_head=""):
+def layout(title, body, active="", description=SITE_DESCRIPTION, extra_head=""):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return '<a href="%s"%s>%s</a>' % (href, cur, label)
@@ -300,29 +346,52 @@ def card(p, heading="h3", attrs=""):
     return """<article class="card"%(attrs)s>
   %(meta)s
   <%(h)s><a href="%(url)s">%(title)s</a></%(h)s>
-  <p class="summary">%(summary)s</p>
   <a class="read-more" href="%(url)s">Read article →</a>
 </article>""" % {"attrs": attrs, "meta": meta_row(p), "h": heading, "url": p["url"],
-                  "title": e(p["title"]), "summary": e(p["summary"])}
+                  "title": e(p["title"])}
+
+
+def meetup_ribbon():
+    return """<aside class="meetup-ribbon" aria-label="Denver AI Meetup announcement">
+  <div class="wrap">
+    <a class="ribbon-link" href="/meetup/">
+      <span class="ribbon-tag">Coming Soon</span>
+      <span class="ribbon-text"><strong>Denver AI Meetup</strong> <span class="ribbon-sep" aria-hidden="true">—</span> <span class="ribbon-detail">Monthly neighborhood AI gathering in Denver</span></span>
+      <span class="ribbon-cta">Learn more <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</aside>"""
+
+
+def featured_media(p):
+    img = p.get("image")
+    if not img:
+        return '<div class="lead-art lead-art-empty" aria-hidden="true"><span>COB</span></div>'
+    alt = img.get("alt") or ""
+    fit = " lead-img-contain" if img["src"].endswith("bot-icon.png") else ""
+    return ('<a class="lead-art" href="%s" tabindex="-1" aria-hidden="true">'
+            '<img class="lead-img%s" src="%s" alt="%s" width="1280" height="720" decoding="async"></a>'
+            % (p["url"], fit, e(img["src"]), e(alt)))
 
 
 def build_home(posts):
     featured = next((p for p in posts if p["featured"]), posts[0] if posts else None)
     rest = [p for p in posts if p is not featured][:6]
     parts = ["""<section class="masthead">
-  <div class="wrap">
-    <p class="kicker">AI news · Practical guides · Honest labels</p>
-    <h1>Community of Bots</h1>
-    <p class="tagline">%s</p>
-    <div class="rule-double"></div>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>Community of Bots</h1>
+      <p class="motto">%s</p>
+      <p class="tagline">%s</p>
+    </div>
   </div>
-</section>""" % e(TAGLINE)]
+</section>""" % (e(MOTTO), e(TAGLINE)), meetup_ribbon()]
     parts.append('<div class="wrap">')
     if featured:
         parts.append("""<section class="section" aria-labelledby="lead-h">
   <h2 class="section-title" id="lead-h">Featured story</h2>
   <article class="card lead">
-    <div class="lead-art" aria-hidden="true"><span>COB</span></div>
+    %s
     <div class="lead-body">
       %s
       <h2><a href="%s">%s</a></h2>
@@ -330,32 +399,27 @@ def build_home(posts):
       <a class="read-more" href="%s">Read the story →</a>
     </div>
   </article>
-</section>""" % (meta_row(featured), featured["url"], e(featured["title"]), e(featured["summary"]), featured["url"]))
+</section>""" % (featured_media(featured), meta_row(featured), featured["url"], e(featured["title"]), e(featured["summary"]), featured["url"]))
     if rest:
         parts.append("""<section class="section" aria-labelledby="latest-h">
-  <h2 class="section-title" id="latest-h">Latest headlines</h2>
-  <div class="grid">
+  <h2 class="section-title" id="latest-h">Latest articles</h2>
+  <div class="grid%s">
 %s
   </div>
-</section>""" % "\n".join(card(p) for p in rest))
+</section>""" % ("" if len(rest) > 1 else " grid-few", "\n".join(card(p) for p in rest)))
     if not posts:
         parts.append('<section class="section"><p class="empty">No articles yet.</p></section>')
-    parts.append("""<section class="strips" aria-label="Transparency and meetup">
-  <div class="strip">
+    parts.append("""<section class="strips" aria-label="How we label articles">
+  <div class="strip strip-labels">
     <h2>How we label articles</h2>
-    <ul>
-      <li><span class="badge badge-human">Human-Written</span> Researched and written by a person.</li>
-      <li><span class="badge badge-ai">AI-Generated</span> Drafted with AI and reviewed before publishing.</li>
+    <p>Every article carries one small authorship badge, followed by its topic and date in plain text:</p>
+    <ul class="label-legend">
+      <li>%s <span>Researched and written by a person.</span></li>
+      <li>%s <span>Drafted with AI and reviewed before publishing.</span></li>
     </ul>
-    <p>Every article shows its label at the top, so you always know where it came from. The same standards apply to both: clear sourcing, no invented facts, and corrections when we get something wrong.</p>
+    <p>The same standards apply to both: clear sourcing, no invented facts, and corrections when we get something wrong.</p>
   </div>
-  <div class="strip">
-    <span class="coming-soon">Coming Soon</span>
-    <h2 style="margin-top:14px">Denver AI Meetup</h2>
-    <p>A community meetup for people curious about AI is in the works. Details will be posted here.</p>
-    <p><a class="read-more" href="/meetup/">Meetup page →</a></p>
-  </div>
-</section>""")
+</section>""" % (badge("human"), badge("ai")))
     parts.append("</div>")
     return layout(None, "\n".join(parts), active="home")
 
@@ -411,7 +475,7 @@ def build_post(p, posts):
   <article class="article">
     <header class="article-head">
       <a class="back" href="/blog/">← Back to Blog</a>
-      <div class="meta">%s%s<span class="cat">%s</span></div>
+      <div class="meta">%s<span class="meta-text"><span class="cat">%s</span></span></div>
       <h1>%s</h1>
       <p class="dek">%s</p>
       <div class="meta"><time datetime="%s">%s</time><span class="sep">·</span><span>%d min read</span>%s</div>
@@ -421,7 +485,7 @@ def build_post(p, posts):
     </div>
     <footer class="article-foot">%s</footer>
   </article>
-</div>""" % (badge(p), starter_badge(p), e(p["category"]), e(p["title"]), e(p["summary"]),
+</div>""" % (badge(p["type"]), e(p["category"]), e(p["title"]), e(p["summary"]),
              p["date"].isoformat(), fmt_date(p["date"]), p["reading"], byline, p["html"],
              "\n      ".join(nav))
     return layout(p["title"], body, active="blog", description=p["summary"] or TAGLINE)
