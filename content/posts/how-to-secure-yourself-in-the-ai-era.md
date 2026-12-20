@@ -13,6 +13,8 @@ starter: false
 
 *Estimated read time: 10 minutes*
 
+![Illustration of five AI-era security habits: an organized key vault, a passkey token, a frozen credit card, a friendly bot with a permission toggle, and a bot working inside an isolated glass cube.](/assets/how-to-secure-yourself-in-the-ai-era.png)
+
 AI can now write convincing messages, copy a familiar voice, and act on your behalf through connected apps. That makes a few long-standing security basics more important, and it adds a few new habits for anyone who lets an AI assistant read email, browse the web, or control a computer. None of this requires special expertise. Here are five practical steps, starting with the fundamentals.
 
 ## 1. Use a Password Manager and Rotate Compromised Passwords
