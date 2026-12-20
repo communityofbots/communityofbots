@@ -416,3 +416,98 @@ main { flex: 1; padding-bottom: 72px; }
   .nav a { padding: 7px 10px; }
   .intro-btn { padding: 5px 11px; font-size: 0.82rem; margin-left: 2px; }
 }
+
+/* AI Movers ticker banner (top of every page, above the header) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ticker {
+  display: flex;
+  align-items: stretch;
+  height: 38px;
+  background: linear-gradient(90deg, rgba(59, 29, 110, 0.55) 0%, rgba(18, 14, 34, 0.96) 28%, rgba(18, 14, 34, 0.96) 100%);
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 0.82rem;
+  line-height: 1;
+  color: var(--ink);
+  position: relative;
+  z-index: 6;
+}
+.ticker[hidden] { display: none; }
+.ticker-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 0 16px;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(7, 7, 11, 0.55);
+  border-right: 1px solid var(--gold-line);
+  white-space: nowrap;
+}
+.ticker-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(243, 212, 138, 0.55);
+  animation: ticker-pulse 2.4s ease-out infinite;
+}
+@keyframes ticker-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(243, 212, 138, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(243, 212, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(243, 212, 138, 0); }
+}
+.ticker-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 32px), transparent 100%);
+}
+.ticker-viewport:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.ticker-track { display: flex; align-items: center; width: max-content; will-change: transform; }
+.ticker-track.is-animated { animation: ticker-scroll var(--ticker-duration, 60s) linear infinite; }
+.ticker:hover .ticker-track.is-animated,
+.ticker:focus-within .ticker-track.is-animated { animation-play-state: paused; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(167, 139, 250, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+.ticker-symbol { font-weight: 700; letter-spacing: 0.03em; color: var(--ink); }
+.ticker-price { color: var(--muted); }
+.ticker-change { font-weight: 600; }
+.ticker-arrow { font-size: 0.62rem; vertical-align: 1px; }
+.ticker-item.is-up .ticker-change { color: #6EE7A8; }
+.ticker-item.is-down .ticker-change { color: #FF8A80; }
+.ticker-item.is-flat .ticker-change { color: var(--muted); }
+@media (max-width: 600px) {
+  .ticker { height: 34px; font-size: 0.78rem; }
+  .ticker-label { padding: 0 10px; font-size: 0.64rem; letter-spacing: 0.1em; }
+  .ticker-item { padding: 0 12px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track.is-animated { animation: none; }
+  .ticker-dot { animation: none; }
+  .ticker-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ticker-list-dup { display: none; }
+}
