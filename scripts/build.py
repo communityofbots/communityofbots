@@ -290,6 +290,17 @@ def meta_row(p):
             % (badge(p["type"]), e(p["category"]), p["date"].isoformat(), fmt_date_short(p["date"])))
 
 
+# AI Movers ticker banner. Rendered hidden; /assets/ticker.js fills it from
+# /api/ai-tickers (Cloudflare Worker) and reveals it only when live data arrives.
+TICKER_BANNER = """<aside class="ticker" data-ticker hidden aria-label="AI Movers: major AI tech stocks sorted by biggest daily percentage move">
+  <span class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span>AI Movers</span>
+  <div class="ticker-viewport" tabindex="0" role="region" aria-label="Stock prices, scroll horizontally">
+    <div class="ticker-track" data-ticker-track></div>
+  </div>
+</aside>
+"""
+
+
 def layout(title, body, active="", description=SITE_DESCRIPTION, extra_head=""):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
@@ -309,7 +320,7 @@ def layout(title, body, active="", description=SITE_DESCRIPTION, extra_head=""):
 %(extra)s</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
+%(ticker)s<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/"><img class="brand-icon" src="/assets/bot-icon.png" alt="Community of Bots mascot" width="46" height="46" decoding="async"><span class="brand-text">Community of Bots</span></a>
     <nav class="nav" aria-label="Main">
@@ -333,12 +344,14 @@ def layout(title, body, active="", description=SITE_DESCRIPTION, extra_head=""):
   </div>
 </footer>
 <script src="/assets/intro-audio.js" defer></script>
+<script src="/assets/ticker.js" defer></script>
 </body>
 </html>
 """ % {
         "title": e(full_title), "desc": e(description), "extra": extra_head, "body": body,
         "home": nav("/", "Home", "home"), "blog": nav("/blog/", "Blog", "blog"),
         "meetup": nav("/meetup/", "Meetup", "meetup"),
+        "ticker": TICKER_BANNER,
     }
 
 
