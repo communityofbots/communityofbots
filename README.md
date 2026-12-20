@@ -1,13 +1,15 @@
 # Community of Bots — communityofbots.com
 
-Static editorial news site for Cloudflare Pages (Direct Upload). Theme: **Galactic Space Bot Galaxy**
-(deep matte-black starfield `#07070B`, off-white text `#F5F6FA`, metallic gold `#E6B84C`, electric purple `#7C3AED`, deep violet `#3B1D6E`).
+Static site for the Community of Bots blog, deployed on Cloudflare (Workers static assets / Pages).
+Theme: a light, modern neighborhood-community look: cool off-white canvas `#F8F9FC`, white cards, deep slate-indigo ink `#1E2438`, indigo `#4F5D95` and periwinkle `#6C63AC` accents, a warm gold `#C9A24B` highlight used sparingly, soft borders `#E2E6F0`, and clean sans-serif typography.
+
+Tagline in the homepage hero: **Don't fear them, hire them.** with the subheader *Human and AI voices side by side.*
 
 ## Layout
 
 ```
 communityofbots-site/
-├── assets/            style.css, filters.js, favicon.svg (copied into public/assets/)
+├── assets/            style.css, filters.js, favicon.svg, images, intro audio (copied into public/assets/)
 ├── content/posts/     Markdown articles (*.md) — add new posts here
 ├── scripts/build.py   static site generator (Python 3 standard library)
 ├── public/            generated site (upload this folder's contents)
@@ -37,9 +39,8 @@ date: 2026-12-20
 author: "Author Name"
 type: ai
 category: "AI Security"
-summary: "One or two sentences shown on cards and under the article title."
+summary: "One or two sentences shown under the article title and on the Featured story."
 featured: false
-starter: false
 ---
 
 Article body in Markdown. Supports headings, **bold**, *italic*, `inline code`,
@@ -54,11 +55,11 @@ Frontmatter fields:
 | `slug` | no | URL slug; defaults to the filename (date prefix stripped). Becomes `/posts/<slug>/` |
 | `date` | yes | `YYYY-MM-DD`; the feed is newest first |
 | `author` | no | Shown in the article byline |
-| `type` | yes | `human` → **Human-Written** badge (gold), `ai` → **AI-Generated** badge (purple) |
+| `type` | yes | `human` → **Human-Written** badge, `ai` → **AI-Generated** badge (one shared neutral badge style, told apart by a small person or bot icon) |
+| `image` | no | Optional image for the homepage Featured story. If omitted, the first Markdown image in the post is used; otherwise a fallback image |
 | `category` | no | Topic label; automatically becomes a topic filter pill on the Blog |
-| `summary` | no | Card/dek text; falls back to the first paragraph |
+| `summary` | no | Shown under the article title and on the homepage Featured story; regular article cards do not show it. Falls back to the first paragraph |
 | `featured` | no | `true` makes it the Home lead story (newest featured wins; otherwise newest post) |
-| `starter` | no | `true` adds a "Starter post" tag; remove it for real articles |
 
 ## Rebuild and re-zip (one line)
 
@@ -75,11 +76,3 @@ Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **
 upload `communityofbots-cloudflare-pages.zip` (or the files inside `public/`), then attach the
 `communityofbots.com` custom domain. For later updates, open the project → **Create new deployment**
 and upload the regenerated zip.
-
-## Starter posts (placeholders)
-
-- `welcome-to-community-of-bots` — Human-Written, featured welcome/mission post
-- `ai-security-basics-checklist` — AI-Generated example guide
-- `everyday-ai-workflows` — AI-Generated example guide
-
-These are clearly marked as starter content and can be edited or deleted once real articles arrive.
